@@ -1,0 +1,314 @@
+/**
+ * Global Styles
+ * 
+ * This file contains:
+ * - Tailwind CSS directives
+ * - Custom CSS variables
+ * - Global styling overrides
+ * - Glassmorphism utilities
+ * - Custom scrollbar styles
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS Variables for consistent theming */
+:root {
+  --color-primary: #f59e0b;
+  --color-primary-light: #fbbf24;
+  --color-primary-dark: #d97706;
+  --color-primary-rgb: 245, 158, 11;
+  --color-primary-light-rgb: 251, 191, 36;
+  --color-primary-dark-rgb: 217, 119, 6;
+  --color-accent: #fef3c7;
+  --color-dark: #0f172a;
+  --color-dark-lighter: #1e293b;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --gradient-primary: linear-gradient(135deg, var(--color-primary-light), var(--color-primary-dark));
+  --gradient-glow: 0 0 20px rgba(var(--color-primary-rgb), 0.4), 0 0 40px rgba(var(--color-primary-rgb), 0.2);
+}
+
+/* Base styles */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-dark-950 text-white font-sans antialiased;
+    background: linear-gradient(135deg, #0f172a 0%, #020617 50%, #0f172a 100%);
+    min-height: 100vh;
+  }
+
+  /* Custom selection color */
+  ::selection {
+    @apply bg-primary-500/30 text-primary-300;
+  }
+}
+
+/* Component styles */
+@layer components {
+  /* Glassmorphism card */
+  .glass-card {
+    @apply backdrop-blur-xl border border-white/10 rounded-2xl;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+    box-shadow: 
+      0 8px 32px rgba(0, 0, 0, 0.4),
+      0 0 0 1px rgba(255, 255, 255, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  /* Glassmorphism card with hover effect */
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300;
+  }
+
+  .glass-card-hover:hover {
+    @apply bg-white/10 border-white/20;
+    box-shadow: 
+      0 12px 40px rgba(0, 0, 0, 0.4),
+      0 0 30px rgba(251, 191, 36, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    transform: translateY(-4px);
+  }
+
+  /* Neon button - uses CSS variables for theme colors */
+  .btn-neon {
+    @apply relative px-8 py-3 text-dark-950 font-semibold rounded-xl overflow-hidden
+           transition-all duration-300;
+    background: var(--gradient-primary);
+    box-shadow: 0 0 20px rgba(var(--color-primary-rgb), 0.4);
+  }
+
+  .btn-neon:hover {
+    box-shadow: 0 0 40px rgba(var(--color-primary-rgb), 0.6);
+    transform: translateY(-2px);
+  }
+
+  .btn-neon::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-primary-400 to-primary-500 opacity-0 transition-opacity duration-300;
+  }
+
+  .btn-neon:hover::before {
+    @apply opacity-100;
+  }
+
+  /* Ghost button */
+  .btn-ghost {
+    @apply px-6 py-3 border border-white/20 text-white rounded-xl
+           backdrop-blur-sm transition-all duration-300;
+  }
+
+  .btn-ghost:hover {
+    @apply bg-white/10 border-primary-500/50 text-primary-400;
+  }
+
+  /* Neon text glow - uses CSS variables */
+  .text-glow {
+    text-shadow: 0 0 20px rgba(var(--color-primary-rgb), 0.5);
+  }
+
+  .text-glow-lg {
+    text-shadow: 0 0 40px rgba(var(--color-primary-rgb), 0.6);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-400 via-primary-500 to-primary-600 bg-clip-text text-transparent;
+  }
+
+  /* Section heading */
+  .section-heading {
+    @apply text-4xl md:text-5xl font-display font-bold text-white mb-4;
+  }
+
+  .section-subheading {
+    @apply text-lg text-dark-400 max-w-2xl;
+  }
+
+  /* Input field */
+  .input-glass {
+    @apply w-full px-4 py-3 bg-dark-900/80 border border-white/20 rounded-xl
+           text-white placeholder-dark-400 backdrop-blur-sm
+           focus:outline-none focus:border-primary-500/50 focus:ring-2 focus:ring-primary-500/20
+           transition-all duration-300;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+  
+  .input-glass::placeholder {
+    color: #64748b;
+    -webkit-text-fill-color: #64748b;
+  }
+
+  /* Floating label input */
+  .input-floating {
+    @apply relative;
+  }
+
+  .input-floating input {
+    @apply input-glass pt-6 pb-2;
+  }
+
+  .input-floating label {
+    @apply absolute left-4 top-1/2 -translate-y-1/2 text-dark-400 
+           pointer-events-none transition-all duration-300;
+  }
+
+  .input-floating input:focus ~ label,
+  .input-floating input:not(:placeholder-shown) ~ label {
+    @apply top-3 text-xs text-primary-500;
+  }
+}
+
+/* Utility styles */
+@layer utilities {
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Custom scrollbar */
+  .scrollbar-custom {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(251, 191, 36, 0.3) transparent;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar-thumb {
+    background: rgba(251, 191, 36, 0.3);
+    border-radius: 3px;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar-thumb:hover {
+    background: rgba(251, 191, 36, 0.5);
+  }
+
+  /* Perspective for 3D effects */
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .perspective-2000 {
+    perspective: 2000px;
+  }
+
+  /* Preserve 3D for child elements */
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  /* Backface visibility */
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  /* Gradient border */
+  .gradient-border {
+    position: relative;
+    background: linear-gradient(var(--color-dark), var(--color-dark)) padding-box,
+                linear-gradient(135deg, var(--color-primary-light), var(--color-primary-dark)) border-box;
+    border: 2px solid transparent;
+  }
+
+  /* Animated gradient background */
+  .animated-gradient {
+    background: linear-gradient(-45deg, #0f172a, #1e293b, #0f172a, #020617);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+  }
+
+  @keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Shimmer effect */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.1),
+      transparent
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* Noise texture overlay */
+  .noise-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+  }
+}
+
+/* Custom animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(251, 191, 36, 0.7);
+  }
+}
+
+/* Page transition styles */
+.page-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms, transform 300ms;
+}
+
+.page-exit {
+  opacity: 1;
+}
+
+.page-exit-active {
+  opacity: 0;
+  transition: opacity 300ms;
+}
